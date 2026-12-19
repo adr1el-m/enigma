@@ -1,0 +1,26 @@
+PASS 456976 valid + 105456 invalid at validation entry
+PASS all input pins, 32 codes, change during hold
+PASS 100 continuous presses
+CGRUCYVQ
+OGRUCYVI
+AESSFDCZ
+LAAEQHLD
+12 ms press code 2: visible 251021 us
+12 ms press code 31: visible 251021 us
+PASS all 32 12 ms taps, recovery, 28 intermediate and final lookups
+PASS resets from display and error on 32 codes
+reset 0 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 1 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 2 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 3 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 4 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 5 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 6 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 7 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 8 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+reset 9 state 0 pc 29 pos 0 x 0 a 0 b 20 pins 0 tris 1f 20
+PASS reset from S0-S9 with ENTER held, release and recovery
+PASS dispatcher recovery for all 246 out-of-range values
+COAL -> QIZD PASS
+QIZD -> COAL PASS
+AAAAA -> BDZGO PASS

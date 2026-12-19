@@ -1,0 +1,28 @@
+Starting MPLAB X Simulator. Loading Enigma4.hex ...
+Watch RAM 0x14 for STATE. RB5 is ENTER. Read the five output bits from RB4 to RB0.
+
+Reset and early release
+STATE 00   Arm       PC 0x27   ENTER 0   VALID 0   ERROR 0   00000
+STATE 01   Ready     PC 0x30   ENTER 0   VALID 0   ERROR 0   00000
+STATE 02   Confirm   PC 0x34   ENTER 1   VALID 0   ERROR 0   00000
+STATE 01   Ready     PC 0x30   ENTER 0   VALID 0   ERROR 0   00000
+
+Invalid code 11111
+STATE 02   Confirm   PC 0x34   ENTER 1   VALID 0   ERROR 0   00000
+STATE 03   Validate  PC 0x42   ENTER 1   VALID 0   ERROR 0   00000
+STATE 09   Reject    PC 0xa1   ENTER 1   VALID 0   ERROR 1   00000
+STATE 00   Arm       PC 0x27   ENTER 0   VALID 0   ERROR 0   00000
+STATE 01   Ready     PC 0x30   ENTER 0   VALID 0   ERROR 0   00000
+
+C 00010 after rejection
+STATE 02   Confirm   PC 0x34   ENTER 1   VALID 0   ERROR 0   00000
+STATE 03   Validate  PC 0x42   ENTER 1   VALID 0   ERROR 0   00000
+STATE 04   Step      PC 0x48   ENTER 1   VALID 0   ERROR 0   00000
+STATE 05   Forward   PC 0x67   ENTER 1   VALID 0   ERROR 0   00000
+STATE 06   Reflect   PC 0x7b   ENTER 1   VALID 0   ERROR 0   00000
+STATE 07   Reverse   PC 0x80   ENTER 1   VALID 0   ERROR 0   00000
+STATE 08   Display   PC 0x9a   ENTER 1   VALID 1   ERROR 0   10000
+STATE 00   Arm       PC 0x27   ENTER 0   VALID 0   ERROR 0   00000
+STATE 01   Ready     PC 0x30   ENTER 0   VALID 0   ERROR 0   00000
+
+PASS    18 checkpoints across all 10 states and both LED paths.

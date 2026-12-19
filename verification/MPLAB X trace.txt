@@ -1,0 +1,387 @@
+device PIC16F84A
+
+hwtool SIM
+
+Resetting SFRs
+Resetting peripherals
+
+program Enigma4.hex
+Programming target...
+Resetting SFRs
+Resetting peripherals
+Program succeeded.
+reset
+Resetting SFRs
+Resetting peripherals
+
+write pin RB5 low
+
+break *0x27
+Breakpoint 0 at 0x27.
+break *0x30
+Breakpoint 1 at 0x30.
+break *0x34
+Breakpoint 2 at 0x34.
+break *0x42
+Breakpoint 3 at 0x42.
+break *0x48
+Breakpoint 4 at 0x48.
+break *0x67
+Breakpoint 5 at 0x67.
+break *0x7b
+Breakpoint 6 at 0x7b.
+break *0x80
+Breakpoint 7 at 0x80.
+break *0x9a
+Breakpoint 8 at 0x9a.
+break *0xa1
+Breakpoint 9 at 0xa1.
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x27
+Simulator halted
+Stop at
+	address:0x27
+
+>
+x /1bx 0x14
+00   
+
+print PORTB
+PORTB=0
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x30
+Simulator halted
+Stop at
+	address:0x30
+
+>
+x /1bx 0x14
+01   
+
+print PORTB
+PORTB=0
+
+write pin RB5 high
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x34
+Simulator halted
+Stop at
+	address:0x34
+
+>
+x /1bx 0x14
+02   
+
+print PORTB
+PORTB=32
+
+write pin RB5 low
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x30
+Simulator halted
+Stop at
+	address:0x30
+
+>
+x /1bx 0x14
+01   
+
+print PORTB
+PORTB=0
+
+write pin RA0 high
+
+write pin RA1 high
+
+write pin RA2 high
+
+write pin RA3 high
+
+write pin RA4 high
+
+write pin RB5 high
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x34
+Simulator halted
+Stop at
+	address:0x34
+
+>
+x /1bx 0x14
+02   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x42
+Simulator halted
+Stop at
+	address:0x42
+
+>
+x /1bx 0x14
+03   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0xA1
+Simulator halted
+Stop at
+	address:0xa1
+
+>
+x /1bx 0x14
+09   
+
+print PORTB
+PORTB=160
+
+write pin RB5 low
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x27
+Simulator halted
+Stop at
+	address:0x27
+
+>
+x /1bx 0x14
+00   
+
+print PORTB
+PORTB=0
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x30
+Simulator halted
+Stop at
+	address:0x30
+
+>
+x /1bx 0x14
+01   
+
+print PORTB
+PORTB=0
+
+write pin RA0 low
+
+write pin RA1 high
+
+write pin RA2 low
+
+write pin RA3 low
+
+write pin RA4 low
+
+write pin RB5 high
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x34
+Simulator halted
+Stop at
+	address:0x34
+
+>
+x /1bx 0x14
+02   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x42
+Simulator halted
+Stop at
+	address:0x42
+
+>
+x /1bx 0x14
+03   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x48
+Simulator halted
+Stop at
+	address:0x48
+
+>
+x /1bx 0x14
+04   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x67
+Simulator halted
+Stop at
+	address:0x67
+
+>
+x /1bx 0x14
+05   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x7B
+Simulator halted
+Stop at
+	address:0x7b
+
+>
+x /1bx 0x14
+06   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x80
+Simulator halted
+Stop at
+	address:0x80
+
+>
+x /1bx 0x14
+07   
+
+print PORTB
+PORTB=32
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x9A
+Simulator halted
+Stop at
+	address:0x9a
+
+>
+x /1bx 0x14
+08   
+
+print PORTB
+PORTB=112
+
+write pin RB5 low
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x27
+Simulator halted
+Stop at
+	address:0x27
+
+>
+x /1bx 0x14
+00   
+
+print PORTB
+PORTB=0
+
+run
+Running
+
+wait 2500
+
+Single breakpoint: @0x30
+Simulator halted
+Stop at
+	address:0x30
+
+>
+x /1bx 0x14
+01   
+
+print PORTB
+PORTB=0
+
+quit
+Stop at
+	address:0x30
+
+>---debug: Peripheral Accessed - WDT
+---debug: Peripheral Accessed - PORTA
+---debug: Peripheral Accessed - PORTB
+---debug: Peripheral Accessed - WDT
+---debug: Peripheral Accessed - PORTA
+---debug: Peripheral Accessed - PORTB
+

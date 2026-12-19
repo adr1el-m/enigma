@@ -1,0 +1,104 @@
+device PIC16F84A
+hwtool SIM
+program Enigma4.hex
+reset
+write pin RB5 low
+break *0x27
+break *0x30
+break *0x34
+break *0x42
+break *0x48
+break *0x67
+break *0x7b
+break *0x80
+break *0x9a
+break *0xa1
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+write pin RB5 high
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+write pin RB5 low
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+write pin RA0 high
+write pin RA1 high
+write pin RA2 high
+write pin RA3 high
+write pin RA4 high
+write pin RB5 high
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+write pin RB5 low
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+write pin RA0 low
+write pin RA1 high
+write pin RA2 low
+write pin RA3 low
+write pin RA4 low
+write pin RB5 high
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+write pin RB5 low
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+run
+wait 2500
+x /1bx 0x14
+print PORTB
+quit

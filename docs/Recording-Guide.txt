@@ -1,0 +1,32 @@
+Group 4  |  Live demonstration plan
+
+Open simulation/FSM_G4.DSN from the extracted repository.
+On another machine, extract the entire ZIP first. Keep Enigma4.hex beside the DSN.
+If the path is missing, set U1 Program File to Enigma4.hex and Clock Frequency to 4 MHz.
+
+1. Show the system
+Start Proteus. Identify the five switches from RA4 to RA0, RB5 ENTER below the PIC and MCLR on the left. The small red control dot toggles a button. Click it again to release. Show RB6 VALID, RB7 ERROR and the five blue LEDs read bottom to top. Explain why VALID is needed for a zero result.
+
+2. Demonstrate rejection and recovery
+Reset and release with ENTER low. Set 11111 and press ENTER. Show ERROR alone. Release ENTER and wait until the LEDs clear. Set 00010 and press again without resetting. Show VALID and 10000 (Q). Keep ENTER high and change a switch. The saved output stays fixed. Release and wait at least 20 ms after blanking.
+
+3. Show all internal states live
+Open Show States.command in the same folder as FSM_G4.DSN. This Mac helper runs the MPLAB X v5.35 simulator and reads the STATE byte from RAM. Allow about a minute for startup and the full run. For the raw debugger view, run these commands in Terminal.
+
+# Open Terminal in the extracted simulation folder first.
+/Applications/microchip/mplabx/v5.35/mplab_platform/bin/mdb.sh AllStates.txt
+
+Explain the difference between a program address and a state number. The debugger command x /1bx 0x14 reads one byte at RAM address 0x14. Each row shows the current STATE, the program counter and the PORTB signals. The simulator uses the full HEX, so no physical PIC is needed.
+
+Show the following three paths on screen.
+• S0 → S1 → S2 → S1. A short tap ends before ten high samples. Nothing lights.
+• S2 → S3 → S9 → S0 → S1. The code 11111 fails validation. ERROR lights and the rotors stay at AAA.
+• S2 → S3 → S4 → S5 → S6 → S7 → S8 → S0 → S1. C passes validation, the rotors step to AAB and the result is Q. PORTB reads 112 with ENTER held. Subtract 32 for ENTER and 64 for VALID to get 16, which is Q.
+
+Show the matching labels in Enigma.asm. MOVWF STATE stores the next number. The dispatch routine selects the corresponding GOTO with ADDWF PCL,F. BTFSS tests ENTER. SUBWF and the carry flag select S4 or S9. S7 saves the result at 0x10. S8 uses that saved value, so a switch change cannot change the displayed letter. S9 writes only the ERROR bit. MOVWF PORTB drives the indicators.
+
+4. Demonstrate the round trip
+Reset to AAA. Enter C 00010, O 01110, A 00000, L 01011, releasing between letters. Expect Q 10000, I 01000, Z 11001, D 00011. Reset to AAA and enter QIZD to recover COAL.
+
+5. Before submission
+Each member should be able to explain the group's own work. The controller was revised from source reconstructed from the prototype HEX. Confirm its provenance with the original author and follow the course's originality rules. Use your own explanations. Record the live simulation, review the sound and legibility, share the video in Google Drive with the instructor and verify access. The video is a separate deliverable.
