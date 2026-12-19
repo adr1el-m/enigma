@@ -6,6 +6,8 @@ This three-rotor Enigma simulator uses a ten-state Moore controller written in P
 
 [Download the project ZIP](https://github.com/adr1el-m/enigma/archive/refs/heads/main.zip) · [Read the report](docs/Simulation%20Report.pdf) · [Open the assembly](simulation/Enigma.asm) · [Recording guide](docs/Recording-Guide.txt)
 
+**For presenters** · [24-minute Taglish video script for all nine members](docs/Video-Script.md) with timed screen cues, live demonstrations and a switch-by-switch reference.
+
 ## Run the Proteus simulation
 
 1. Extract the entire ZIP. Open [FSM_G4.DSN](simulation/FSM_G4.DSN) in Proteus ISIS. Keep [Enigma4.hex](simulation/Enigma4.hex) beside it. The firmware is already assembled.
