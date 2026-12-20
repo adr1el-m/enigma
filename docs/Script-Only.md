@@ -1,6 +1,8 @@
 ## Harvey Buenaventura
 
-Good day, Sir Montaril. I’m Harvey Buenaventura from Group 4, BSCS 3-1. Today we’ll show you our Enigma machine.
+> **[Look directly at the camera]**
+>
+> Good day, Sir Montaril. I’m Harvey Buenaventura from Group 4, BSCS 3-1. Today we’ll show you our Enigma machine.
 
 We built this simulator in assembly language for the PIC16F84A. Watch what happens when we enter the word COAL. We’ll get four different letters, then use those letters to recover the original word.
 
@@ -10,11 +12,15 @@ Here’s how we represent that process in Proteus. These five switches let us ch
 
 Starting at A, A, A, we expect COAL to become Q, I, Z, D. After a reset, entering those four letters should bring us back to COAL.
 
-Before we try that, how do we know when the lights represent a letter? Yonkan will show us what to look for.
+> **[Look directly at the camera]**
+>
+> Before we try that, how do we know when the lights represent a letter? Yonkan will show us what to look for.
 
 ## Yonkan Leosala
 
-I’m Yonkan Leosala. The first thing I look for is the green light. Let me show you why it matters.
+> **[Look directly at the camera]**
+>
+> I’m Yonkan Leosala. The first thing I look for is the green light. Let me show you why it matters.
 
 Our Moore controller keeps the LEDs off while it waits and calculates. In Display, it shows the stored letter and lights VALID. In Reject, it lights only ERROR. Let’s try a letter.
 
@@ -24,11 +30,15 @@ I’ll press ENTER and keep it pressed. Green tells us the result is valid, and 
 
 When I release ENTER, the display clears. Compare that with the letter A. Both have five dark blue LEDs. For A, though, the green VALID light is on.
 
-So how does the controller decide when to show a result and when to clear it? Adriel will trace that decision.
+> **[Look directly at the camera]**
+>
+> So how does the controller decide when to show a result and when to clear it? Adriel will trace that decision.
 
 ## Adriel Magalona
 
-I’m Adriel Magalona. Let’s follow one press through our ten control states, starting with what happens when we reset.
+> **[Look directly at the camera]**
+>
+> I’m Adriel Magalona. Let’s follow one press through our ten control states, starting with what happens when we reset.
 
 The rotors start at A, A, A. In state zero, Arm, the controller waits for ENTER to be released. Once it reads ten consecutive low samples, it moves to state one, Ready.
 
@@ -42,11 +52,15 @@ After the third lookup, we enter state six, Reflect. Reflector B pairs the worki
 
 Display and Reject both hold their outputs for at least a quarter of a second. They return to Arm only when that interval has passed and ENTER is low.
 
-We’ve seen the two routes a press can take. Sean will use the transition table to show exactly what selects each route.
+> **[Look directly at the camera]**
+>
+> We’ve seen the two routes a press can take. Sean will use the transition table to show exactly what selects each route.
 
 ## Sean Andrew Nevado
 
-I’m Sean Andrew Nevado. I’ll show you how to read the diagram as a set of decisions the PIC can make.
+> **[Look directly at the camera]**
+>
+> I’m Sean Andrew Nevado. I’ll show you how to read the diagram as a set of decisions the PIC can make.
 
 Let’s start with the Ready row. The first column gives our current state. The second gives the condition. When ENTER is zero, we stay in Ready. When it becomes one, we move to Confirm.
 
@@ -56,11 +70,15 @@ In the two lookup states, the letter k counts completed lookups in one direction
 
 D tells us whether the minimum display time has passed. Even if I release ENTER early, the lights stay on until D becomes one. Then we can return to Arm.
 
-We’ve treated ENTER as a zero or a one. Jeeros will show us where that signal comes from on the circuit.
+> **[Look directly at the camera]**
+>
+> We’ve treated ENTER as a zero or a one. Jeeros will show us where that signal comes from on the circuit.
 
 ## Jeeros Karl Sabio
 
-I’m Jeeros Karl Sabio. Let’s follow the signals from the switches into the PIC and back out to the LEDs.
+> **[Look directly at the camera]**
+>
+> I’m Jeeros Karl Sabio. Let’s follow the signals from the switches into the PIC and back out to the LEDs.
 
 This is U1, our PIC16F84A. The Program File points to Enigma four dot hex, our assembled firmware. The clock is set to four megahertz. Our button checks and display delays use that setting.
 
@@ -74,11 +92,15 @@ I’ll enter C so we can trace the outputs while they’re active. The green LED
 
 Read the blue LEDs from the bottom up. The bottom one connects to R B four and is worth sixteen. The top one is worth one. That single light at the bottom gives us Q.
 
-How does the PIC know which pins to read and which to drive? Dean will show us the instructions.
+> **[Look directly at the camera]**
+>
+> How does the PIC know which pins to read and which to drive? Dean will show us the instructions.
 
 ## Dean James Salvacion
 
-I’m Dean James Salvacion. Let’s see how our assembly program sets up those pins and chooses the next state.
+> **[Look directly at the camera]**
+>
+> I’m Dean James Salvacion. Let’s see how our assembly program sets up those pins and chooses the next state.
 
 This block reserves memory for our rotor positions, working letter, result, counters and lookup index. STATE occupies hexadecimal address one four. These ten names represent states zero through nine.
 
@@ -92,11 +114,15 @@ In Ready, this bit test skips the jump back to Ready when ENTER is high. Confirm
 
 Validate subtracts twenty-six from the code. For two, the subtraction needs a borrow, so carry is clear and we keep Step. For thirty-one, carry is set, so we select Reject instead.
 
-Our C passed validation. Joshua will follow that value through the rotors and show us how it becomes Q.
+> **[Look directly at the camera]**
+>
+> Our C passed validation. Joshua will follow that value through the rotors and show us how it becomes Q.
 
 ## Joshua De Mesa
 
-I’m Joshua De Mesa. Let’s work out the first letter by hand so we can predict what the LEDs should show.
+> **[Look directly at the camera]**
+>
+> I’m Joshua De Mesa. Let’s work out the first letter by hand so we can predict what the LEDs should show.
 
 The rotors are one, two, and three from left to right. We start at A, A, A. Before the first lookup, the right rotor advances to B. That gives us the first row here.
 
@@ -110,11 +136,15 @@ On the way back, the inverse tables take C to Y, then V, then Q. We save sixteen
 
 With the rotors in that same position, Q follows the path back to C. The reflector works in pairs, and the return tables undo the forward mappings.
 
-Can we repeat the same positions for four letters in a row? Aaron will put that prediction to the test in Proteus.
+> **[Look directly at the camera]**
+>
+> Can we repeat the same positions for four letters in a row? Aaron will put that prediction to the test in Proteus.
 
 ## Aaron Kerk Mendoza
 
-I’m Aaron Kerk Mendoza. I’ll enter COAL, reset the machine, and use the four answers to recover our original word.
+> **[Look directly at the camera]**
+>
+> I’m Aaron Kerk Mendoza. I’ll enter COAL, reset the machine, and use the four answers to recover our original word.
 
 I’ll reset with ENTER released and set C. Zero, zero, zero, one, zero. Press ENTER. Green and the bottom blue light give us Q.
 
@@ -128,11 +158,15 @@ For I, I’ll switch on just the second bit from the left. Press ENTER. The thre
 
 For D, I’ll turn on the two rightmost switches and press ENTER. Eight plus two plus one gives us eleven, or L.
 
-We got COAL back. Mico will now show us what happens inside the PIC when a press is interrupted or a code is invalid.
+> **[Look directly at the camera]**
+>
+> We got COAL back. Mico will now show us what happens inside the PIC when a press is interrupted or a code is invalid.
 
 ## Mico Von Adriel Dela Rosa
 
-I’m Mico Von Adriel Dela Rosa. I’ll test those two cases and check whether we reached all ten states.
+> **[Look directly at the camera]**
+>
+> I’m Mico Von Adriel Dela Rosa. I’ll test those two cases and check whether we reached all ten states.
 
 After reset, I’ll turn on all five switches and press ENTER. Only ERROR lights up. I’ll release and enter C without resetting. We still get Q, just as we did on the first press.
 
@@ -146,4 +180,6 @@ After that rejection, C takes us through Confirm, Validate, Step, Forward, Refle
 
 In separate PICsim tests, we checked all thirty-two input codes and verified reset from every state. Here are the two Proteus runs, one above the other.
 
-We started with COAL, turned it into Q, I, Z, D, and recovered COAL after reset. That concludes Group 4’s demonstration. Thank you, Sir Montaril.
+> **[Look directly at the camera]**
+>
+> We started with COAL, turned it into Q, I, Z, D, and recovered COAL after reset. That concludes Group 4’s demonstration. Thank you, Sir Montaril.

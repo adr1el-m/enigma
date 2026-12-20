@@ -6,7 +6,7 @@ This three-rotor Enigma simulator uses a ten-state Moore controller written in P
 
 [Download the project ZIP](https://github.com/adr1el-m/enigma/archive/refs/heads/main.zip) · [Read the report](docs/Simulation%20Report.pdf) · [Open the assembly](simulation/Enigma.asm) · [Recording guide](docs/Recording-Guide.txt)
 
-**For presenters** · [Names and script only](docs/Script-Only.md) · [24-minute English video script for all nine members](docs/Video-Script.md) with face-cam introductions and closings, speaker handoffs, timed demo cues and a switch-by-switch reference.
+**For presenters** · [Untimed script with camera cues](docs/Script-Only.md) · [24-minute English video script for all nine members](docs/Video-Script.md) with face-cam introductions and closings, speaker handoffs, timed demo cues and a switch-by-switch reference.
 
 ## Run the Proteus simulation
 
